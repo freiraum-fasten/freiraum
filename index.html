@@ -515,7 +515,7 @@ details p,details ol{color:var(--muted);line-height:1.6;font-size:15px}
 /* ---------- Konfiguration ---------- */
 const SB_URL = "https://jrbfbvlwngvjzddfuesu.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpyYmZidmx3bmd2anpkZGZ1ZXN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NTcxMjEsImV4cCI6MjEwODMzMzEyMX0.7v59xZeH4St1ACQAsv7MlcIbVaAfiyT-5kbtihiMVqw";
-const APP_VERSION = "99";
+const APP_VERSION = "100";
 const START = "2026-11-15", END = "2026-12-24", DAYS = 40, GRACE = 3, JOKERS = 3;
 let LIMIT = 30;
 const EMOJI_GROUPS = [
@@ -664,6 +664,8 @@ const hmU = (min, u) => u ? `<span class="unsure" title="Noch nicht bestätigt �
    Wer sich nach dem Start anmeldet, kann eine Woche lang alle Tage seit dem 15.11. nachtragen. */
 function uploadDeadline(d, mine=true){
   const normal = addDays(d, GRACE), j = mine ? acc?.joined : null;
+  const extra = mine ? acc?.extra?.[d] : null;   // vom Admin freigeschalteter Einzeltag
+  if (extra && extra > normal) return extra;
   if (j && j > START && d <= j){ const late = addDays(j, 7); return late > normal ? late : normal; }
   return normal;
 }
@@ -2459,6 +2461,9 @@ function setLook(k,v){ const l = getLook(); l[k]=v; try { localStorage.setItem("
 
 /* ---------- Was ist neu ---------- */
 const CHANGELOG = [
+  { v:"100", date:"24. Dezember", items:[
+    "🗓️ Admins können einzelne Tage trotz abgelaufener Frist wieder zum Nachtragen freischalten"
+  ]},
   { v:"99", date:"23. November", items:[
     "🤖 KI: Extra-Durchgang für winzige graue Zeiten (z. B. iPad, helle Listen) – liest TikTok & Co. jetzt öfter",
     "📱 iPad-Screenshots gelten nicht mehr als „zugeschnitten“"
